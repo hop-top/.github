@@ -8,6 +8,8 @@
 # Security updates: immediate; cooldown never applies to them. One grouped PR
 #   per ecosystem (they cannot join a multi-ecosystem group). Needs repo
 #   setting "Dependabot security updates" -> scripts/enable-dependabot-security.sh
+# Labels: deps:<scope> on each entry; they must exist before the first run
+#   (bootstrap checklist § 5b). The multi-ecosystem PR carries them all.
 # Reference: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
 version: 2
 
@@ -21,6 +23,8 @@ multi-ecosystem-groups:
 
 updates:
   - package-ecosystem: gomod
+    labels:
+      - "deps:go"
     directories:
       - "/"
     multi-ecosystem-group: dependencies
@@ -35,6 +39,8 @@ updates:
           - "*"
 
   - package-ecosystem: npm
+    labels:
+      - "deps:npm"
     directories:
       - "/"
     multi-ecosystem-group: dependencies
@@ -49,6 +55,8 @@ updates:
           - "*"
 
   - package-ecosystem: pip
+    labels:
+      - "deps:pip"
     directories:
       - "/"
     multi-ecosystem-group: dependencies
@@ -63,6 +71,8 @@ updates:
           - "*"
 
   - package-ecosystem: cargo
+    labels:
+      - "deps:cargo"
     directories:
       - "/"
     multi-ecosystem-group: dependencies
@@ -77,6 +87,8 @@ updates:
           - "*"
 
   - package-ecosystem: composer
+    labels:
+      - "deps:composer"
     directories:
       - "/"
     multi-ecosystem-group: dependencies
@@ -91,6 +103,8 @@ updates:
           - "*"
 
   - package-ecosystem: docker
+    labels:
+      - "deps:docker"
     directories:
       - "/"
     multi-ecosystem-group: dependencies
@@ -105,6 +119,8 @@ updates:
           - "*"
 
   - package-ecosystem: github-actions
+    labels:
+      - "deps:actions"
     directories:
       - "/"
     multi-ecosystem-group: dependencies
