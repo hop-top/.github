@@ -313,6 +313,26 @@ a manifest problem but are actually this. See
 [troubleshooting/common-pitfalls.md § Required repo
 labels](../references/troubleshooting/common-pitfalls.md#required-repo-labels-for-release-please).
 
+Dependabot fails the same way: each `labels:` entry in
+`dependabot.yml` must exist, or every update PR gets a "The following
+labels could not be found" comment and no labels. Create one `deps:`
+label per language the repo ships, plus `deps:actions` (the template
+in § 5e labels each ecosystem block this way):
+
+```bash
+repo=<org>/<repo>
+gh label create "deps:actions" --repo "$repo" --color 0366d6
+[ -f go.mod ]          && gh label create "deps:go"       --repo "$repo" --color 0366d6
+[ -f package.json ]    && gh label create "deps:npm"      --repo "$repo" --color 0366d6
+{ [ -f pyproject.toml ] || ls requirements*.txt >/dev/null 2>&1; } \
+                       && gh label create "deps:pip"      --repo "$repo" --color 0366d6
+[ -f Cargo.toml ]      && gh label create "deps:cargo"    --repo "$repo" --color 0366d6
+[ -f composer.json ]   && gh label create "deps:composer" --repo "$repo" --color 0366d6
+[ -f Dockerfile ]      && gh label create "deps:docker"   --repo "$repo" --color 0366d6
+```
+
+Polyglot repos: check each package directory, not just the root.
+
 **Especially important if you recreated the repo** (deleted +
 `gh repo create` to reset PR/issue numbering to 1 before the first
 real release). Recreating drops any custom labels the old repo had,

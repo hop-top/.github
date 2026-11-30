@@ -38,7 +38,17 @@ curl -fsSL https://json.schemastore.org/dependabot-2.0.json -o /tmp/dependabot-s
 uvx check-jsonschema --schemafile /tmp/dependabot-schema.json .github/dependabot.yml
 ```
 
-### 2. Enable security updates (repo setting)
+### 2. Create the labels
+
+Each entry labels its PRs `deps:<scope>` (`deps:go`, `deps:npm`, `deps:pip`, `deps:cargo`, `deps:composer`, `deps:docker`, `deps:actions`). Dependabot does not create labels it is told to use: a missing one leaves every PR unlabeled with a "The following labels could not be found" comment. Create one per ecosystem kept in step 1, before the first run:
+
+```sh
+gh label create "deps:go" --repo <org>/<repo> --color 0366d6   # repeat per kept ecosystem
+```
+
+The bootstrap checklist § 5b has the full set, derived from the repo's manifests.
+
+### 3. Enable security updates (repo setting)
 
 The config alone does not turn on security updates. Enable alerts and security updates:
 
@@ -51,9 +61,9 @@ gh api -X PUT repos/<org>/<repo>/automated-security-fixes
 
 Idempotent; safe on existing repos. Verify: `gh api repos/<org>/<repo>/automated-security-fixes --jq .enabled` prints `true`.
 
-### 3. Existing repo with a config
+### 4. Existing repo with a config
 
-Replace it with the template's shape (multi-ecosystem group, `cooldown: { default-days: 14 }` on every entry, one security group per ecosystem), keeping its ecosystems, directories and `ignore` rules, then run step 2. Open per-dependency PRs are folded into the group PR on the next run or can be closed.
+Replace it with the template's shape (multi-ecosystem group, `cooldown: { default-days: 14 }` on every entry, one security group per ecosystem, `deps:<scope>` labels), keeping its ecosystems, directories and `ignore` rules, then run steps 2 and 3. Labels like `dependencies` or `go` from an older config are replaced by the `deps:` scopes. Open per-dependency PRs are folded into the group PR on the next run or can be closed.
 
 ## See also
 
