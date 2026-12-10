@@ -238,7 +238,7 @@ jobs:
       # `client-id` replaces the deprecated `app-id` input; the action takes
       # an App ID there too (either one is the issuer of the JWT it signs),
       # so callers keep passing RELEASE_BOT_APP_ID.
-      - uses: actions/create-github-app-token@v3.3.0
+      - uses: actions/create-github-app-token@v3.4.0
         if: steps.config.outputs.skip != 'true'
         id: app-token
         with:
