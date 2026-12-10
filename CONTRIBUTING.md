@@ -19,6 +19,12 @@ The rest are hidden.
 CI/workflow changes use `ci:` — never `fix(ci):`. CI noise doesn't bump
 versions.
 
+Split code and docs commits. Code with its tests is one commit; the docs
+it needs are another, typed `docs(...)`. release-please files a commit
+under every package whose files it touches, so a `feat` that also edits
+a shared doc lands in the release notes of every package owning that
+doc. `docs` is hidden, so a separate docs commit never does.
+
 ### Code spans for literal tokens
 
 Put literal tokens in backticks wherever they appear in a commit: the
