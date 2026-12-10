@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.21.1](https://github.com/hop-top/.github/compare/v0.21.0...v0.21.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **ci:** pin dtolnay/rust-toolchain to an immutable commit ([644b56b](https://github.com/hop-top/.github/commit/644b56b2968fdfc86124c5e4fde0a0cd077d19e5))
+
 ## [0.21.0](https://github.com/hop-top/.github/compare/v0.20.0...v0.21.0) (2026-11-28)
 
 
