@@ -23,7 +23,7 @@ workflows:
         - 'pypa/gh-action-pypi-publish@release/v1'
     '.github/workflows/publish-rs.yml':
         - 'actions/checkout@v4.4.0'
-        - 'dtolnay/rust-toolchain@stable'
+        - 'dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc'
         - 'rust-lang/crates-io-auth-action@v1.0.6'
     '.github/workflows/publish-ts.yml':
         - 'actions/checkout@v4.4.0'
@@ -100,9 +100,9 @@ dependencies:
         commit: 'sha1-ece7cb06caefa5fff74198d8649806c4678c61a1'
         owner_id: 44036562
         repo_id: 192625525
-    'dtolnay/rust-toolchain@stable':
-        ref: 'stable'
-        commit: 'sha1-39008827e6b4319a349e9a42dfc90579dd25f1ca'
+    'dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc':
+        ref: 'master'
+        commit: 'sha1-df2a88e9fe4098bad09cb42c3dec7187f15861fc'
         owner_id: 1940490
         repo_id: 260749683
     'googleapis/release-please-action@v4.4.1':
